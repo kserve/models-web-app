@@ -106,7 +106,20 @@ class ComponentPodLookupTest(unittest.TestCase):
         self.list_namespaced_pod = utils.api.v1_core.list_namespaced_pod
         self.list_namespaced_pod.reset_mock()
         utils.api.list_pods.reset_mock()
+        
+    def test_serverless_log_lookup_handles_missing_status(self):
+        service = {
+            "metadata": {
+                "name": "new-model",
+                "namespace": "default",
+            }
+        }
 
+        result = utils.get_inference_service_pods(service, ["predictor"])
+
+        self.assertEqual(result, {})
+        utils.api.list_pods.assert_not_called()
+        
     def test_serverless_inference_service_uses_the_knative_revision_pod(self):
         revision_pod = _pod("sklearn-iris-predictor-00001-deployment-a", 1)
         revision_pod.metadata.labels = {

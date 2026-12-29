@@ -138,7 +138,7 @@ def get_modelmesh_pods(svc, components=[]):
 # https://github.com/arrikto/dev/issues/867
 def get_components_revisions_dict(components, svc):
     """Return a dictionary{revisionId: component}."""
-    status = svc["status"]
+    status = svc.get("status", {})
     revisions_dict = {}
 
     for component in components:

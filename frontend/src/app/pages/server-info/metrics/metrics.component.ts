@@ -80,7 +80,7 @@ export class MetricsComponent implements OnInit {
   private statusPrv: InferenceServiceStatus;
 
   public componentHasGraphs(component: string) {
-    return this.status && this.status.components[component];
+    return this.status?.components?.[component];
   }
 
   private getConfigurationForRevision(revision: string): string {
@@ -100,6 +100,10 @@ export class MetricsComponent implements OnInit {
     let revision = this.status.components[component].latestReadyRevision;
     if (!revision) {
       revision = this.status.components[component].latestCreatedRevision;
+    }
+
+    if (!revision) {
+      return [];
     }
 
     const config = this.getConfigurationForRevision(revision);
